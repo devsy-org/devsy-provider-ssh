@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.51](https://github.com/devsy-org/devsy-provider-ssh/compare/v1.1.50...v1.1.51) (2026-12-09)
+
+
+### Bug Fixes
+
+* **log:** restore DEVSY_DEBUG fallback for log level resolution ([#182](https://github.com/devsy-org/devsy-provider-ssh/issues/182)) ([dd8ccb7](https://github.com/devsy-org/devsy-provider-ssh/commit/dd8ccb7f5e340bb531067df3d0081f2858fb1578))
+
 ## [1.1.50](https://github.com/devsy-org/devsy-provider-ssh/compare/v1.1.49...v1.1.50) (2026-11-15)
 
 
