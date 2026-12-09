@@ -49,7 +49,7 @@ This provider has the following options:
 
 ## Logging
 
-Provider diagnostics are written to stderr as JSON by default. Set `DEVSY_LOG_LEVEL` to `error`, `warn`, `info`, `debug`, or `trace`. The standalone default is `info`. Devsy supplies its effective level when it starts the provider.
+Provider diagnostics are written to stderr as JSON by default. Set `DEVSY_LOG_LEVEL` to `error`, `warn`, `info`, `debug`, or `trace`. The standalone default is `info`. When `DEVSY_LOG_LEVEL` is unset, `DEVSY_DEBUG=true` selects `debug`. Devsy supplies its effective level when it starts the provider.
 
 Set `DEVSY_LOG_FORMAT` to `json`, `text`, `plain`, or `logfmt` to select a format. An unset value or `auto` selects JSON. At `trace` level, the external SSH client receives `-vv`. SSH command output and remote stderr remain on their established streams.
 
