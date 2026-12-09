@@ -36,6 +36,7 @@ func TestProviderLogging(t *testing.T) {
 		t.Run(tc.want, func(t *testing.T) {
 			t.Setenv("DEVSY_LOG_LEVEL", tc.level)
 			t.Setenv("DEVSY_LOG_FORMAT", "auto")
+			setOrUnsetEnv(t, debugEnv, nil)
 			t.Setenv("PROVIDER_SECRET", "known-secret-846297")
 			var output bytes.Buffer
 			remove := log.AddSink(&output)
