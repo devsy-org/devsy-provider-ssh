@@ -27,7 +27,7 @@ func NewRootCmd() *cobra.Command {
 		PersistentPreRunE: func(cobraCmd *cobra.Command, args []string) error {
 			log.Init(log.Config{DefaultLevel: log.LevelInfoName, Format: "json"})
 			cfg, invalid := logging.ResolveProvider(
-				os.Getenv("DEVSY_LOG_LEVEL"), os.Getenv("DEVSY_LOG_FORMAT"),
+				providerLogLevel(), os.Getenv(logFormatEnv),
 			)
 			if invalid.Level {
 				return fmt.Errorf("invalid DEVSY_LOG_LEVEL")
@@ -48,6 +48,22 @@ func NewRootCmd() *cobra.Command {
 	}
 
 	return sshCmd
+}
+
+const (
+	logLevelEnv  = "DEVSY_LOG_LEVEL"
+	logFormatEnv = "DEVSY_LOG_FORMAT"
+	debugEnv     = "DEVSY_DEBUG"
+)
+
+// providerLogLevel keeps the pre-rollout DEVSY_DEBUG=true switch, which Core
+// still exports, as a fallback when DEVSY_LOG_LEVEL is not set.
+func providerLogLevel() string {
+	level := os.Getenv(logLevelEnv)
+	if level == "" && os.Getenv(debugEnv) == "true" {
+		return log.LevelDebugName
+	}
+	return level
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
