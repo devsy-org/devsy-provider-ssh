@@ -14,6 +14,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/devsy-org/devsy/pkg/log"
 	devsyssh "github.com/devsy-org/devsy/pkg/ssh"
 	cryptossh "golang.org/x/crypto/ssh"
 )
@@ -59,6 +60,11 @@ func (provider *SSHProvider) execRemoteScript(
 	args, err := getSSHCommand(provider)
 	if err != nil {
 		return err
+	}
+	if log.LevelString() == log.LevelTraceName {
+		args = append(args, "")
+		copy(args[1:], args[:len(args)-1])
+		args[0] = "-vv"
 	}
 	// #nosec G204 -- SSH arguments are explicit provider options; script is one encoded argument.
 	cmd := exec.CommandContext(ctx, "ssh", append(args, command)...)
