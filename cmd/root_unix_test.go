@@ -43,6 +43,8 @@ func executeTestProcess(t *testing.T, script string) *exec.Cmd {
 	} {
 		t.Setenv(key, value)
 	}
+	// The child inherits this environment, so a caller's DEVSY_DEBUG would log at debug.
+	setOrUnsetEnv(t, debugEnv, nil)
 	executable, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)
